@@ -8,7 +8,7 @@ func (t *Trail) Health() Health {
 
 func (t *Trail) Stats() Stats {
 	return Stats{
-		EntriesTotal:  int(t.appends),
+		EntriesTotal:  t.store.Len(),
 		SegmentsTotal: len(t.segments.List()),
 		SealedCount:   t.segments.SealedCount(),
 		AppendCount:   t.appends,
